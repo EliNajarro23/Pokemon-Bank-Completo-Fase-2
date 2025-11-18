@@ -1,0 +1,12 @@
+Vistas:
+
+1-La de bienvenida. //ELi
+2-Principal. //Eli
+3-Deposito.  //Alexis
+4-Retiro.    //Alexis
+5-Consultar Saldo.  //Luis
+6-Pagar Servicios.  //Carlos
+7-Ventana Emergente de cada pago.  //Carlos 
+8-Historial.  //Christian
+9-PDF.        //Christian
+10-Estadisticas.   //Luis

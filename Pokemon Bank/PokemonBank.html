@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Bank - Tu cajero digital</title>
+
+  <link rel="icon" type="image/png" href="pkem.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+
+  <!-- SweetAlert -->
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+</head>
+<body>
+  <div class="atm-container">
+    <div class="atm-header text-center">
+      <img src="logo 1.png" alt="Pokémon Bank" class="logo-img mb-2" />
+      <h1></h1>
+      <p class="mb-0">Cajero Automático Virtual</p>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginScreen" class="screen">
+      <div class="text-center">
+        <h2 class="mb-3">Bienvenido</h2>
+        <p class="text-muted">Ingrese su nombre de cliente</p>
+        <input type="text" id="clientName" class="form-control mb-3 text-center" placeholder="Ejemplo: Ash Ketchum" />
+
+        <p class="text-muted">Ingrese su PIN de 4 dígitos</p>
+        <input type="password" class="form-control pin-input mb-3" id="pinDisplay" maxlength="4" readonly placeholder="****" />
+
+        <div class="numpad">
+          <button onclick="addDigit('1')">1</button><button onclick="addDigit('2')">2</button><button onclick="addDigit('3')">3</button>
+          <button onclick="addDigit('4')">4</button><button onclick="addDigit('5')">5</button><button onclick="addDigit('6')">6</button>
+          <button onclick="addDigit('7')">7</button><button onclick="addDigit('8')">8</button><button onclick="addDigit('9')">9</button>
+          <button onclick="clearPin()" style="background:#dc3545;color:white;"><i class="fas fa-backspace"></i></button>
+          <button onclick="addDigit('0')">0</button>
+          <button onclick="validatePin()" style="background:#28a745;color:white;"><i class="fas fa-check"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div id="mainScreen" class="screen hidden">
+      <div class="account-info">
+        <div class="row">
+          <div class="col-md-6">
+            <h5>Titular de la cuenta</h5>
+            <p><strong id="accountHolder"></strong></p>
+          </div>
+          <div class="col-md-6 text-md-right">
+            <h5>Número de cuenta</h5>
+            <p><strong id="accountNumber"></strong></p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-center mb-4">¿Qué operación desea realizar?</h3>
+      <div class="action-grid">
+        <div class="action-card" onclick="showDeposit()"><i class="fas fa-hand-holding-usd"></i><h5>Depósito</h5></div>
+        <div class="action-card" onclick="showWithdrawal()"><i class="fas fa-money-bill-wave"></i><h5>Retiro</h5></div>
+        <div class="action-card" onclick="showBalance()"><i class="fas fa-wallet"></i><h5>Consultar Saldo</h5></div>
+        <div class="action-card" onclick="showServices()"><i class="fas fa-file-invoice-dollar"></i><h5>Pagar Servicios</h5></div>
+        <div class="action-card" onclick="showHistory()"><i class="fas fa-history"></i><h5>Historial</h5></div>
+        <div class="action-card" onclick="showStatistics()"><i class="fas fa-chart-bar"></i><h5>Estadísticas</h5></div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-danger-pokemon btn-pokemon" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+      </div>
+    </div>
+
+    <!-- DEPÓSITO -->
+    <div id="depositScreen" class="screen hidden">
+      <div class="deposit-view">
+        <h3 class="text-center mb-4">Realizar Depósito</h3>
+        <div class="deposit-display-container">
+          <div class="deposit-content">
+            <div class="form-group text-left">
+              <label for="depositAmount">Monto a depositar ($)</label>
+              <input type="number" class="form-control" id="depositAmount" placeholder="0.00" min="0" step="0.01">
+            </div>
+            <div class="mt-4">
+              <button class="btn btn-pokemon mr-2" onclick="processDeposit()">Confirmar</button>
+              <button class="btn btn-secondary" onclick="showMain()">Volver</button>
+            </div>
+          </div>
+          <div class="pokemon-mascot-deposit">
+            <img src="Pokemones 2.jpg" alt="Pokémon" class="deposit-pokemon-img">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETIRO -->
+    <div id="withdrawalScreen" class="screen hidden">
+      <div class="withdrawal-view">
+        <h3 class="text-center mb-4">Retirar Efectivo</h3>
+        <div class="withdrawal-display-container">
+          <div class="withdrawal-content">
+            <div class="form-group text-left">
+              <label for="withdrawalAmount">Monto a retirar ($)</label>
+              <input type="number" class="form-control" id="withdrawalAmount" placeholder="0.00" min="0" step="0.01">
+            </div>
+            <div class="alert alert-info">
+              Saldo disponible: $<span id="availableBalance">0.00</span>
+            </div>
+            <div class="mt-4">
+              <button class="btn btn-pokemon mr-2" onclick="processWithdrawal()">Confirmar</button>
+              <button class="btn btn-secondary" onclick="showMain()">Volver</button>
+            </div>
+          </div>
+          <div class="pokemon-mascot-withdrawal">
+            <img src="pokemon 3.png" alt="Pokémon" class="withdrawal-pokemon-img">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSULTAR SALDO -->
+    <div id="balanceScreen" class="screen hidden">
+      <div class="balance-view">
+        <h3 class="text-center mb-4">Saldo de Cuenta</h3>
+        <div class="balance-display-container">
+          <div class="balance-content">
+            <div class="balance-amount">$<span id="balanceDisplayAmount">0.00</span></div>
+            <p class="balance-subtitle">Saldo disponible en su cuenta</p>
+            <button class="btn btn-pokemon btn-back" onclick="showMain()">
+              <i class="fas fa-arrow-left"></i> Volver al Menú
+            </button>
+          </div>
+          <div class="pokemon-mascot">
+            <img src="Pokemon 11.jpg" alt="Pokémon" class="balance-pokemon-img">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGAR SERVICIOS -->
+    <div id="servicesScreen" class="screen hidden">
+      <h3 class="text-center mb-4">Pago de Servicios</h3>
+      <div class="services-grid">
+        <div class="service-card" onclick="selectService('Luz', 'Energía Eléctrica')">
+          <img src="Pokemon 5.jpg" alt="Luz" class="service-icon">
+          <h5>Energía Eléctrica</h5>
+        </div>
+        <div class="service-card" onclick="selectService('Agua', 'Agua Potable')">
+          <img src="Pokemon 4.jpg" alt="Agua" class="service-icon">
+          <h5>Agua Potable</h5>
+        </div>
+        <div class="service-card" onclick="selectService('Teléfono', 'Telefonía')">
+          <img src="Pokemon 6.png" alt="Teléfono" class="service-icon">
+          <h5>Telefonía</h5>
+        </div>
+        <div class="service-card" onclick="selectService('Internet', 'Internet')">
+          <img src="Pokemon 9.png" alt="Internet" class="service-icon">
+          <h5>Internet</h5>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-secondary btn-back-services" onclick="showMain()">
+          <i class="fas fa-arrow-left"></i> Volver al menú
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL PAGO DE SERVICIO -->
+    <div id="servicePaymentModal" class="service-modal hidden">
+      <div class="service-modal-content">
+        <h4 class="text-center mb-4">Pagar <span id="selectedServiceName"></span></h4>
+        <div class="form-group">
+          <label for="serviceAmount">Monto a pagar ($)</label>
+          <input type="number" id="serviceAmount" class="form-control" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="text-center mt-4">
+          <button class="btn btn-pokemon mr-2" onclick="confirmServicePayment()">Confirmar Pago</button>
+          <button class="btn btn-secondary" onclick="closeServiceModal()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div id="historyScreen" class="screen hidden">
+      <div class="history-view">
+        <h3 class="text-center mb-4">Historial de Transacciones</h3>
+        <div class="history-display-container">
+          <div class="history-content">
+            <div class="transaction-list" id="transactionList"></div>
+            <div class="text-center mt-4">
+              <button class="btn btn-pokemon mr-2" onclick="exportPDF()">
+                <i class="fas fa-file-pdf"></i> Exportar PDF
+              </button>
+              <button class="btn btn-pokemon" onclick="showMain()">
+                <i class="fas fa-arrow-left"></i> Volver al Menú
+              </button>
+            </div>
+          </div>
+          <div class="pokemon-mascot-history">
+            <img src="Pokemon 10.jpg" alt="Pokémon" class="history-pokemon-img">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    <div id="statisticsScreen" class="screen hidden">
+      <div class="statistics-view">
+        <h3 class="text-center mb-4">Estadísticas de tus movimientos</h3>
+        <div class="statistics-display-container">
+          <div class="statistics-content">
+            <canvas id="statsChart"></canvas>
+            <div class="text-center mt-4">
+              <button class="btn btn-pokemon" onclick="showMain()">
+                <i class="fas fa-arrow-left"></i> Volver al Menú
+              </button>
+            </div>
+          </div>
+          <div class="pokemon-mascot-stats">
+            <img src="Pokemon 12.png" alt="Pokémon" class="stats-pokemon-img">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+  </div>
+</body>
+</html>

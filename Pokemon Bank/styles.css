@@ -1,0 +1,527 @@
+:root { 
+  --pokemon-yellow: #ffcb05; 
+  --pokemon-blue: #3b4cca; 
+  --pokemon-red: #ff0000; 
+} 
+
+body { 
+  background: linear-gradient(135deg, var(--pokemon-blue), #2c3e9e); /* fondo  */
+  font-family: 'Segoe UI', sans-serif; /* tipografía */
+  min-height: 100vh; /* alto mínimo */
+} 
+
+.logo-img { /* inicio de bloque: .logo-img */
+  width: 180px; /* ancho */
+} 
+
+.atm-container { 
+  max-width: 800px; /* ancho máximo */
+  margin: 40px auto; /* margen externo */
+  background: white; /* fondo  */
+  border-radius: 20px; /* esquinas redondeadas */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); /* sombra exterior */
+  overflow: visible;  /* comportamiento del desborde */
+  position: relative;  /* posicionamiento */
+} 
+.atm-header { 
+  background: linear-gradient(135deg, var(--pokemon-red), #cc0000); 
+  color: white; /* color del texto */
+  padding: 25px; /* relleno interno */
+} 
+
+.screen { 
+  padding: 40px; /* relleno interno */
+  background: #f8f9fa; /* fondo  */
+  min-height: 450px; /* alto mínimo */
+} 
+
+.hidden { 
+  display: none; /* modelo de caja/visualización */
+} 
+
+.pin-input { 
+  font-size: 2rem; /* tamaño de fuente */
+  text-align: center; /* alineación del texto */
+  border: 3px solid var(--pokemon-blue); /* borde */
+  border-radius: 10px; /* esquinas redondeadas */
+  padding: 10px; /* relleno interno */
+} 
+
+.numpad { 
+  display: grid; /* modelo de caja/visualización */
+  grid-template-columns: repeat(3, 1fr); /* definición de columnas (grid) */
+  gap: 10px; /* separación entre elementos */
+  max-width: 300px; /* ancho máximo */
+  margin: 0 auto; /* margen externo */
+} 
+
+.numpad button { 
+  padding: 15px; /* relleno interno */
+  font-size: 1.4rem; /* tamaño de fuente */
+  border: none; /* borde */
+  border-radius: 10px;
+  background: var(--pokemon-yellow); 
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* sombra exterior */
+} 
+
+.btn-pokemon { 
+  background: var(--pokemon-blue); 
+  color: #ffffff; /* color del texto */
+  border: none; /* borde */
+  border-radius: 10px; /* esquinas redondeadas */
+  padding: 12px 25px; /* relleno interno */
+} 
+
+.btn-danger-pokemon { 
+  background: var(--pokemon-red); /* fondo del elemento */
+} 
+
+.action-grid { 
+  display: grid; /* modelo de caja/visualización */
+  grid-template-columns: repeat(3, 1fr); /* definición de columnas (grid) */
+  gap: 15px; 
+} 
+
+.action-card { 
+  padding: 25px; /* relleno interno */
+  text-align: center; /* alineación del texto */
+  border: 3px solid var(--pokemon-yellow); /* borde */
+  border-radius: 10px; /* esquinas redondeadas */
+  cursor: pointer; /* tipo de cursor */
+  background: white; /* fondo del elemento */
+  transition: 0.5s; /* transición animada */
+} 
+
+.action-card:hover { 
+  transform: translateY(-5px); /* transformación 2D/3D */
+  border-color: var(--pokemon-blue); /* color del borde */
+} 
+
+.transaction-list { 
+  max-height: 300px; /* alto máximo */
+  overflow-y: auto; /* desborde vertical */
+} 
+
+.transaction-item { 
+  padding: 10px; /* relleno interno */
+  border-left: 4px solid #28a745; /* propiedad: border-left */
+  margin-bottom: 10px; /* margen inferior */
+  background: white; /* fondo del elemento */
+  border-radius: 8px; /* esquinas redondeadas */
+} 
+
+.transaction-item.withdrawal { 
+  border-left-color: #dc3545; /* propiedad: border-left-color */
+} 
+/* Extra para servicios y estadísticas */
+canvas { /* inicio de bloque: canvas */
+  max-width: 100%; /* ancho máximo */
+} 
+
+
+/* Vista de Saldo de Cuenta */
+.balance-view { 
+  text-align: center; /* alineación del texto */
+  padding: 20px; /* relleno interno */
+  min-height: 450px; /* alto mínimo */
+  display: flex; /* modelo de caja/visualización */
+  flex-direction: column; /* dirección del eje (flex) */
+  justify-content: center; /* alineación principal (flex/grid) */
+} 
+
+.balance-display-container { 
+  background: white; /* fondo del elemento */
+  border-radius: 20px; /* esquinas redondeadas */
+  padding: 50px 40px; /* relleno interno */
+  margin: 20px auto; /* margen externo */
+  max-width: 650px; /* ancho máximo */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* sombra exterior */
+  display: flex; /* modelo de caja/visualización */
+  align-items: center; /* alineación transversal (flex/grid) */
+  justify-content: space-between; /* alineación principal (flex/grid) */
+  gap: 30px; /* separación entre elementos */
+} 
+
+.balance-content { 
+  flex: 1; /* tamaño flexible (flex) */
+  text-align: left; /* alineación del texto */
+} 
+
+.balance-amount { 
+  font-size: 4rem; /* tamaño de fuente */
+  font-weight: bold; /* grosor de fuente */
+  color: var(--pokemon-blue); /* color del texto */
+  margin: 0 0 15px 0; /* margen externo */
+  line-height: 1; /* altura de línea */
+} 
+
+.balance-subtitle { 
+  color: #6c757d; /* color del texto */
+  font-size: 1rem; /* tamaño de fuente */
+  margin: 0 0 30px 0; /* margen externo */
+} 
+
+.pokemon-mascot { 
+  flex-shrink: 0; /* propiedad: flex-shrink */
+} /* fin de bloque */
+
+.balance-pokemon-img { 
+  width: 200px; /* ancho */
+  height: 200px; /* alto */
+  object-fit: contain; /* ajuste de imagen/video */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); /* filtros gráficos */
+} 
+
+.btn-back { 
+  padding: 12px 25px; /* relleno interno */
+  font-size: 1rem; /* tamaño de fuente */
+  font-weight: 600; /* grosor de fuente */
+  display: inline-flex; /* modelo de caja/visualización */
+  align-items: center; /* alineación transversal (flex/grid) */
+  gap: 8px; /* separación entre elementos */
+} 
+
+@media (max-width: 768px) { 
+  .balance-display-container { /* inicio de bloque: .balance-display-container */
+    flex-direction: column; /* dirección del eje (flex) */
+    text-align: center; /* alineación del texto */
+  } 
+  
+  .balance-content { 
+    text-align: center; /* alineación del texto */
+  } 
+  
+  .balance-amount { 
+    font-size: 3rem; /* tamaño de fuente */
+  } 
+  
+  .balance-pokemon-img { 
+    width: 150px; /* ancho */
+    height: 150px; /* alto */
+  } 
+} 
+
+
+/* Vista de Pagar Servicios */
+.services-grid { 
+  display: grid; /* modelo de caja/visualización */
+  grid-template-columns: repeat(2, 1fr); /* definición de columnas (grid) */
+  gap: 20px; /* separación entre elementos */
+  max-width: 600px; /* ancho máximo */
+  margin: 30px auto; /* margen externo */
+} 
+
+.service-card { 
+  background: white; /* fondo del elemento */
+  border: 3px solid var(--pokemon-yellow); /* borde */
+  border-radius: 15px; /* esquinas redondeadas */
+  padding: 30px 20px; /* relleno interno */
+  text-align: center; /* alineación del texto */
+  cursor: pointer; /* tipo de cursor */
+  transition: all 0.3s ease; /* transición animada */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* sombra exterior */
+} 
+
+.service-card:hover { 
+  transform: translateY(-5px); /* transformación 2D/3D */
+  border-color: var(--pokemon-blue); /* color del borde */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* sombra exterior */
+} 
+
+.service-card:active { 
+  transform: translateY(-2px); /* transformación 2D/3D */
+}
+
+.service-icon { 
+  width: 80px; /* ancho */
+  height: 80px; /* alto */
+  margin-bottom: 10px; /* margen inferior */
+  object-fit: contain; /* ajuste de imagen/video */
+} 
+
+.service-card h5 { 
+  margin: 0; /* margen externo */
+  font-size: 1rem; /* tamaño de fuente */
+  font-weight: 600; /* grosor de fuente */
+  color: #333; /* color del texto */
+} 
+
+.pokemon-mascot-services { 
+  position: fixed; /* posicionamiento */
+  bottom: 60px; /* posición inferior */
+  right: 60px; /* posición derecha */
+  z-index: 10; /* orden de apilamiento */
+} 
+
+.service-pokemon-img { 
+  width: 150px; /* ancho */
+  height: 150px; /* alto */
+  object-fit: contain; /* ajuste de imagen/video */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); /* filtros gráficos */
+} 
+
+.btn-back-services { 
+  padding: 12px 30px; /* relleno interno */
+  font-size: 1rem; /* tamaño de fuente */
+  font-weight: 600; /* grosor de fuente */
+} 
+
+
+
+/* Modal de Pago */
+.service-modal { 
+  position: fixed; /* posicionamiento */
+  top: 0; /* posición superior */
+  left: 0; /* posición izquierda */
+  width: 100%; /* ancho */
+  height: 100%; /* alto */
+  background: rgba(0, 0, 0, 0.7); /* fondo del elemento */
+  display: flex; /* modelo de caja/visualización */
+  justify-content: center; /* alineación principal (flex/grid) */
+  align-items: center; /* alineación transversal (flex/grid) */
+  z-index: 1000; /* orden de apilamiento */
+} 
+
+.service-modal-content { 
+  background: white; /* fondo del elemento */
+  padding: 40px; /* relleno interno */
+  border-radius: 20px; /* esquinas redondeadas */
+  max-width: 500px; /* ancho máximo */
+  width: 90%; /* ancho */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* sombra exterior */
+} 
+
+.service-modal.hidden { 
+  display: none; /* modelo de caja/visualización */
+} 
+
+@media (max-width: 768px) { 
+  .services-grid { /* inicio de bloque: .services-grid */
+    grid-template-columns: 1fr; /* definición de columnas (grid) */
+    gap: 15px; /* separación entre elementos */
+  } 
+  
+  .pokemon-mascot-services { 
+  position: absolute; /* posicionamiento */
+  bottom: 20px; /* posición inferior */
+  right: 20px; /* posición derecha */
+  z-index: 10; /* orden de apilamiento */
+} 
+.service-pokemon-img { 
+  width: 120px; /* ancho */
+  height: 120px; /* alto */
+  object-fit: contain; /* ajuste de imagen/video */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); /* filtros gráficos */
+} 
+  } 
+  
+
+/* Vista de Estadísticas */
+.statistics-view { 
+  text-align: center; /* alineación del texto */
+  padding: 20px; /* relleno interno */
+  min-height: 450px; /* alto mínimo */
+  display: flex; /* modelo de caja/visualización */
+  flex-direction: column; /* dirección del eje (flex) */
+  justify-content: center; /* alineación principal (flex/grid) */
+} 
+
+.statistics-display-container { 
+  background: white; /* fondo del elemento */
+  border-radius: 20px; /* esquinas redondeadas */
+  padding: 50px 40px; /* relleno interno */
+  margin: 20px auto; /* margen externo */
+  max-width: 700px; /* ancho máximo */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* sombra exterior */
+  display: flex; /* modelo de caja/visualización */
+  align-items: center; /* alineación transversal (flex/grid) */
+  justify-content: space-between; /* alineación principal (flex/grid) */
+  gap: 30px; /* separación entre elementos */
+} 
+
+.statistics-content { 
+  flex: 1; /* tamaño flexible (flex) */
+  position: relative; /* posicionamiento */
+  min-height: 300px; /* alto mínimo */
+  display: flex; /* modelo de caja/visualización */
+  flex-direction: column; /* dirección del eje (flex) */
+  align-items: center; /* alineación transversal (flex/grid) */
+  justify-content: center; /* alineación principal (flex/grid) */
+} /* fin de bloque */
+
+#statsChart { 
+  max-width: 400px !important; /* ancho máximo */
+  max-height: 400px !important; /* alto máximo */
+  width: 100% !important; /* ancho */
+  height: auto !important; /* alto */
+} 
+
+.pokemon-mascot-stats { 
+  flex-shrink: 0; /* propiedad: flex-shrink */
+} 
+
+.stats-pokemon-img { 
+  width: 200px; /* ancho */
+  height: 200px; /* alto */
+  object-fit: contain; /* ajuste de imagen/video */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); /* filtros gráficos */
+} 
+
+@media (max-width: 768px) { 
+  .statistics-display-container { 
+    flex-direction: column; /* dirección del eje (flex) */
+    text-align: center; /* alineación del texto */
+  } 
+  
+  .statistics-content { 
+    min-height: 250px; /* alto mínimo */
+  } 
+  
+  #statsChart { 
+    max-width: 300px !important; /* ancho máximo */
+    max-height: 300px !important; /* alto máximo */
+  } 
+  
+  .stats-pokemon-img { 
+    width: 150px; /* ancho */
+    height: 150px; /* alto */
+  } 
+} 
+
+
+/* Vista de Depósito */
+.deposit-view { 
+  text-align: center; /* alineación del texto */
+  padding: 20px; /* relleno interno */
+  min-height: 450px; /* alto mínimo */
+  display: flex; /* modelo de caja/visualización */
+  flex-direction: column; /* dirección del eje (flex) */
+  justify-content: center; /* alineación principal (flex/grid) */
+} 
+
+.deposit-display-container { 
+  background: white; /* fondo del elemento */
+  border-radius: 20px; /* esquinas redondeadas */
+  padding: 50px 40px; /* relleno interno */
+  margin: 20px auto; /* margen externo */
+  max-width: 650px; /* ancho máximo */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* sombra exterior */
+  display: flex; /* modelo de caja/visualización */
+  align-items: center; /* alineación transversal (flex/grid) */
+  justify-content: space-between; /* alineación principal (flex/grid) */
+  gap: 30px; /* separación entre elementos */
+} 
+
+.deposit-content { 
+  flex: 1; /* tamaño flexible (flex) */
+  text-align: left; /* alineación del texto */
+} 
+
+.pokemon-mascot-deposit { 
+  flex-shrink: 0; /* propiedad: flex-shrink */
+} 
+
+.deposit-pokemon-img { 
+  width: 200px; /* ancho */
+  height: 200px; /* alto */
+  object-fit: contain; /* ajuste de imagen/video */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); /* filtros gráficos */
+} 
+
+@media (max-width: 768px) { 
+  .deposit-display-container { /* inicio de bloque: .deposit-display-container */
+    flex-direction: column; /* dirección del eje (flex) */
+    text-align: center; /* alineación del texto */
+  } 
+  
+  .deposit-content { 
+    text-align: center; /* alineación del texto */
+  } 
+  
+  .deposit-pokemon-img { 
+    width: 150px; /* ancho */
+    height: 150px; /* alto */
+  } 
+} 
+
+
+/* Vista de Retiro */
+.withdrawal-view { 
+  text-align: center; /* alineación del texto */
+  padding: 20px; /* relleno interno */
+  min-height: 450px; /* alto mínimo */
+  display: flex; /* modelo de caja/visualización */
+  flex-direction: column; /* dirección del eje (flex) */
+  justify-content: center; /* alineación principal (flex/grid) */
+} 
+
+.withdrawal-display-container { 
+  background: white; /* fondo del elemento */
+  border-radius: 20px; /* esquinas redondeadas */
+  padding: 50px 40px; /* relleno interno */
+  margin: 20px auto; /* margen externo */
+  max-width: 650px; /* ancho máximo */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* sombra exterior */
+  display: flex; /* modelo de caja/visualización */
+  align-items: center; /* alineación transversal (flex/grid) */
+  justify-content: space-between; /* alineación principal (flex/grid) */
+  gap: 30px; /* separación entre elementos */
+} 
+
+.withdrawal-content { 
+  flex: 1; /* tamaño flexible (flex) */
+  text-align: left; /* alineación del texto */
+} 
+
+.pokemon-mascot-withdrawal { 
+  flex-shrink: 0; /* propiedad: flex-shrink */
+} 
+
+.withdrawal-pokemon-img { 
+  width: 200px; /* ancho */
+  height: 200px; /* alto */
+  object-fit: contain; /* ajuste de imagen/video */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); /* filtros gráficos */
+} 
+
+@media (max-width: 768px) { 
+  .withdrawal-display-container { /* inicio de bloque: .withdrawal-display-container */
+    flex-direction: column; /* dirección del eje (flex) */
+    text-align: center; /* alineación del texto */
+  } 
+  
+  .withdrawal-content { 
+    text-align: center; /* alineación del texto */
+  } 
+  
+  .withdrawal-pokemon-img { 
+    width: 150px; /* ancho */
+    height: 150px; /* alto */
+  } 
+} 
+
+
+/* Vista de Historial */
+#historyScreen { /* inicio de bloque: #historyScreen */
+  position: relative; /* posicionamiento */
+} 
+
+.pokemon-mascot-history { 
+  text-align: center; /* alineación del texto */
+  margin-top: 20px; /* margen superior */
+  margin-bottom: 20px; /* margen inferior */
+} 
+
+.history-pokemon-img { 
+  width: 100%; /* ancho */
+  max-width: 600px; /* ancho máximo */
+  height: auto; /* alto */
+  object-fit: contain; /* ajuste de imagen/video */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); /* filtros gráficos */
+} 
+
+@media (max-width: 768px) { 
+  .history-pokemon-img { /* inicio de bloque: .history-pokemon-img */
+    max-width: 100%; /* ancho máximo */
+  } 
+} 
